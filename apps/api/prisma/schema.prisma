@@ -47,8 +47,8 @@ enum Pronouns {
   ELA_DELA
   ELU_DELU
   OUTROS
-  NEUTRAL
-  PREFER_NOT_TO_SAY
+  NEUTRO
+  PREFIRO_NAO_DIZER
 }
 
 model Person {
