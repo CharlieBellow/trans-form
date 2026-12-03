@@ -105,7 +105,7 @@ export class Person {
       id: this._id,
       name: this.displayName,
       civilName: this.civilName,
-      socialName: this.socialName || this.civilName,
+      socialName: this.socialName ?? null,
       cpf: this.cpf,
       rg: this.rg,
       birthDate: this.birthDate,

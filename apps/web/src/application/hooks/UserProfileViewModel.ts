@@ -9,6 +9,7 @@ import { formatDate } from "@/infra/utils/formatters"
 export interface UserProfileViewModel {
   id: string
   displayName: string
+  socialName: string | null
   civilName: string
   birthDateFormatted: string
   pronounsLabels: string[]
@@ -46,6 +47,7 @@ export function usePersonDetail() {
         const mappedViewModel: UserProfileViewModel = {
           id: data.id,
           displayName: data.socialName || data.civilName,
+          socialName: data.socialName,
           civilName: data.socialName
             ? data.civilName
             : "Nome civil idêntico ao nome social",

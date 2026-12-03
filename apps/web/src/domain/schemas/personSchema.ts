@@ -49,6 +49,16 @@ export const personRegistrationSchema = z.object({
     .min(1, { message: "A orientação sexual é obrigatória." }),
 })
 
+export const personUpdateSchema = personRegistrationSchema.pick({
+  socialName: true,
+  civilName: true,
+  pronouns: true,
+  genderId: true,
+  sexualityId: true
+})
+
+export type PersonUpdateFormData = z.infer<typeof personUpdateSchema>
+
 // Extraímos a tipagem do TypeScript gerada automaticamente pelo Zod
 export type PersonRegistrationFormData = z.infer<
   typeof personRegistrationSchema

@@ -30,8 +30,16 @@ export function PersonRegistrationForm() {
     isLoading: isSubmitting,
     error: submitError
   } = useRegisterPerson()
-  const { genders, isLoading: isLoadingGenders } = useGenders()
-  const { sexualities, isLoading: isLoadingSexualities } = useSexualities()
+  const {
+    genders,
+    isLoading: isLoadingGenders,
+    error: genderError
+  } = useGenders()
+  const {
+    sexualities,
+    isLoading: isLoadingSexualities,
+    error: sexualityError
+  } = useSexualities()
 
   const {
     register,
@@ -46,7 +54,8 @@ export function PersonRegistrationForm() {
       birthDate: "",
       cpf: "",
       rg: "",
-      pronouns: [Pronouns.ELA_DELA], // estatisitcamente existem mais mulheres do que homens no planeta, então vamos assumir que a maioria das pessoas se identifica com pronomes femininos. Não faz sentido você obrigar a maioria a trocar o pronome na hora do cadastro, já pensou nisso?. E além disso, as identidades femininas são mais estigmatizadas e a comunidade trans tende a abraçar o feminino como ato de resistência.
+      pronouns: [Pronouns.ELA_DELA],
+      // estatisitcamente existem mais mulheres do que homens no planeta, então vamos assumir que a maioria das pessoas se identifica com pronomes femininos. Não faz sentido você obrigar a maioria a trocar o pronome na hora do cadastro, já pensou nisso?. E além disso, as identidades femininas são mais estigmatizadas e a comunidade trans tende a abraçar o feminino como ato de resistência.
       genderId: "",
       sexualityId: ""
     }
@@ -64,7 +73,8 @@ export function PersonRegistrationForm() {
       })
       // router.push("/user")
     } catch (error) {
-      toast.error(`Erro ao cadastrar pessoa. Tente novamente. ${error}`, {
+      console.log("Erro ao cadastrar pessoa:", error)
+      toast.error(`Erro ao cadastrar pessoa. Tente novamente.`, {
         style: {
           background: "linear-gradient(to right, #e85b5b, #e8a15b)",
           borderRadius: "4px",
@@ -91,14 +101,14 @@ export function PersonRegistrationForm() {
         </InlineBorder>
       </div>
 
-      {isLoadingGenders && (
+      {genderError && (
         <div className="mb-4 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">
-          Não foi possível carregar as opções da API: {isLoadingGenders}
+          Não foi possível carregar as opções da API: {genderError}
         </div>
       )}
-      {isLoadingSexualities && (
+      {sexualityError && (
         <div className="mb-4 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">
-          Não foi possível carregar as opções da API: {isLoadingSexualities}
+          Não foi possível carregar as opções da API: {sexualityError}
         </div>
       )}
 
@@ -115,7 +125,7 @@ export function PersonRegistrationForm() {
           label="Nome Social"
           badge="Como você se identifica"
           // Aqui essa pergunta faz total diferença, porque não faz você tentar presumir o gÇenero da pessoa, e sim deixa ela se expressar. Isso é muito importante. é bem diferente de perguntar omo você gostaria de ser chamada(o)? percebe que aqui você tá tentando saber o gênero? então sempre que possível use termos como "você" "pessoa", etc. e não tente adivinhar o gênero da pessoa, assim é muito mais inclusiva e respeitosa.
-          placeholder="Como você gostaria que eu te chame?"
+          placeholder="Digite o nome pelo qual você se identifica"
           errorMessage={errors.socialName?.message}
           theme="white"
         />
