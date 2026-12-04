@@ -1,4 +1,4 @@
-import { PersonRegistrationFormData } from "../schemas/personSchema"
+import { PersonRegistrationFormData, PersonUpdateFormData } from "../schemas/personSchema"
 
 export interface PersonDetailResponse {
   id: string
@@ -23,4 +23,5 @@ export interface PersonRepository {
    * @throws {DomainError} Caso o backend retorne um erro de negócio.
    */
   save(data: PersonRegistrationFormData): Promise<PersonDetailResponse>
+  update(id: string, data: PersonUpdateFormData): Promise<Pick<PersonDetailResponse, 'id' | 'name' | 'civilName' | 'socialName' | 'slug' | 'cpf' | 'rg' | 'birthDate' | 'pronouns' | 'gender' | 'sexuality'>>
 }

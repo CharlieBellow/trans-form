@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react"
 import { useSearchParams } from "next/navigation"
 import { PersonHttpRepository } from "@/infra/repositories/person-http-repository"
-import { PRONOUN_OPTIONS } from "@/domain/enums/pronouns"
+import { PRONOUN_OPTIONS, Pronouns } from "@/domain/enums/pronouns"
 import { formatDate } from "@/infra/utils/formatters"
 
 // ViewModel formatada e segura para o componente visual consumir
@@ -11,6 +11,9 @@ export interface UserProfileViewModel {
   displayName: string
   socialName: string | null
   civilName: string
+  genderId: string
+  sexualityId: string
+  pronouns: Pronouns[]
   birthDateFormatted: string
   pronounsLabels: string[]
   genderTitle: string
@@ -34,7 +37,7 @@ export function usePersonDetail() {
     let isMounted = true
 
     async function fetchPersonDetail() {
-      setIsLoading(false)
+      setIsLoading(true)
       setError(null)
 
       try {
@@ -42,17 +45,20 @@ export function usePersonDetail() {
         const data = await repository.findById(personId!)
 
         if (!isMounted) return
-
+        const rawPronouns = Array.isArray(data.pronouns)
+          ? (data.pronouns as Pronouns[])
+          : []
         // 🎯 MAPPER DEFENSIVO: Converte DTO -> ViewModel tratando nulos e formatações
         const mappedViewModel: UserProfileViewModel = {
           id: data.id,
           displayName: data.socialName || data.civilName,
-          socialName: data.socialName,
-          civilName: data.socialName
-            ? data.civilName
-            : "Nome civil idêntico ao nome social",
+          socialName: data.socialName ? data.socialName : null,
+          genderId: data.gender?.id ?? "",
+          sexualityId: data.sexuality?.id ?? "",
+          pronouns: rawPronouns,
+          civilName: data.civilName,
           birthDateFormatted: formatDate(data.birthDate),
-          pronounsLabels: data.pronouns.map(
+          pronounsLabels: rawPronouns.map(
             (p) => PRONOUN_OPTIONS.find((opt) => opt.value === p)?.label || p
           ),
           // 🎯 Proteção TS18047: Optional Chaining + Fallback
@@ -64,8 +70,7 @@ export function usePersonDetail() {
       } catch (err: unknown) {
         if (isMounted) {
           setError(
-            (err as Error).message ||
-              "Não foi possível carregar os dados do perfil."
+            err instanceof Error ? err.message : "Não foi possível carregar os dados do perfil."
           )
         }
       } finally {

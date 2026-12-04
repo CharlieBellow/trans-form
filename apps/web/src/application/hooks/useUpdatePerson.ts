@@ -1,10 +1,10 @@
 import { useState } from "react"
 import { PersonHttpRepository } from "@/infra/repositories/person-http-repository"
-import { PersonRegistrationFormData } from "@/domain/schemas/personSchema"
+import { PersonRegistrationFormData, PersonUpdateFormData } from "@/domain/schemas/personSchema"
 import { useRouter } from "next/navigation"
 import { PersonDetailResponse } from "@/domain/repositories/person-repository"
 
-export function useRegisterPerson() {
+export function useUpdatePerson() {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const router = useRouter()
@@ -13,20 +13,21 @@ export function useRegisterPerson() {
   // Se amanhã mudarmos para GraphQL ou Firebase, mudamos apenas essa linha.
   const personRepository = new PersonHttpRepository()
 
-  async function register(
-    data: PersonRegistrationFormData
+  async function update(
+    id: string,
+    data: PersonUpdateFormData
   ): Promise<PersonDetailResponse | null> {
     setIsLoading(true)
     setError(null)
 
     try {
-      const createdPerson = await personRepository.save(data)
+      const updatedPerson = await personRepository.update(id, data)
       // Redireciona para a página de perfil conforme especificado nas Skills 003 e 004
-      router.push(`/user?id=${createdPerson.id}`)
-      return createdPerson
+      router.push(`/user?id=${updatedPerson.id}`)
+      return updatedPerson
     } catch (err: unknown) {
       const message =
-        (err as Error).message || "Ocorreu um erro ao registrar a pessoa."
+        (err as Error).message || "Ocorreu um erro ao atualizar a pessoa."
       setError(message)
       return null
     } finally {
@@ -34,7 +35,7 @@ export function useRegisterPerson() {
     }
   }
   return {
-    register,
+    update,
     isLoading,
     error
   }

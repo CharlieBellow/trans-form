@@ -1,13 +1,17 @@
 import { useEffect, useState } from "react"
 import { useSearchParams } from "next/navigation"
 import { PersonHttpRepository } from "@/infra/repositories/person-http-repository"
-import { PRONOUN_OPTIONS } from "@/domain/enums/pronouns"
+import { PRONOUN_OPTIONS, Pronouns } from "@/domain/enums/pronouns"
 import { formatDate } from "@/infra/utils/formatters"
 
 export interface UserProfileViewModel {
   id: string
   displayName: string
   civilName: string
+  socialName: string | null
+  genderId: string
+  sexualityId: string
+  pronouns: Pronouns[]
   birthDateFormatted: string
   pronounsLabels: string[]
   genderTitle: string
@@ -44,15 +48,19 @@ export function usePersonDetail() {
         const data = await repository.findById(personId!)
 
         if (!isMounted) return
-
+        const rawPronouns = Array.isArray(data.pronouns)
+          ? (data.pronouns as Pronouns[])
+          : []
         setUser({
           id: data.id,
           displayName: data.socialName || data.civilName,
-          civilName: data.socialName
-            ? data.civilName
-            : "Nome civil idêntico ao nome social",
+          civilName: data.civilName,
+          socialName: data.socialName ?? null,
+          genderId: data.gender?.id ?? "",
+          sexualityId: data.sexuality?.id ?? "",
+          pronouns: rawPronouns,
           birthDateFormatted: formatDate(data.birthDate),
-          pronounsLabels: data.pronouns.map(
+          pronounsLabels: rawPronouns.map(
             (p) => PRONOUN_OPTIONS.find((opt) => opt.value === p)?.label || p
           ),
           genderTitle: data.gender?.title ?? "Não informado",
@@ -61,7 +69,9 @@ export function usePersonDetail() {
       } catch (err: unknown) {
         if (isMounted) {
           setError(
-            (err as Error).message || "Erro ao carregar dados do perfil."
+            err instanceof Error
+              ? err.message
+              : "Não foi possível carregar os dados do perfil."
           )
         }
       } finally {
