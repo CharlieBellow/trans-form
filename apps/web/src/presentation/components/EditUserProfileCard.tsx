@@ -12,13 +12,14 @@ import { CustomButton } from "@/components/ui/custom/Button"
 import { CustomPillSelect } from "@/components/ui/custom/CustamPillSelect"
 import { CustomInput } from "@/components/ui/custom/Input"
 import { CustomSelect } from "@/components/ui/custom/Select"
-import { PRONOUN_OPTIONS, Pronouns } from "@/domain/enums/pronouns"
+import { PRONOUN_OPTIONS } from "@/domain/enums/pronouns"
 import {
   PersonUpdateFormData,
   personUpdateSchema
 } from "@/domain/schemas/personSchema"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Loader2, Send, Sparkles } from "lucide-react"
+import { useEffect } from "react"
 import { Controller, useForm } from "react-hook-form"
 import { toast } from "react-toastify"
 
@@ -29,7 +30,7 @@ export interface EditUserProfileCardProps {
 
 export function EditUserProfileCard({ user }: EditUserProfileCardProps) {
   const {
-    register: updatePerson,
+    update: updatePerson,
     isLoading: isSubmitting,
     error: submitError
   } = useUpdatePerson()
@@ -48,25 +49,22 @@ export function EditUserProfileCard({ user }: EditUserProfileCardProps) {
     register,
     formState: { errors },
     control,
+    reset,
     handleSubmit
   } = useForm<PersonUpdateFormData>({
     resolver: zodResolver(personUpdateSchema),
     defaultValues: {
-      socialName: "",
-      civilName: "",
-      birthDate: "",
-      cpf: "",
-      rg: "",
-      pronouns: [Pronouns.ELA_DELA],
-      // estatisitcamente existem mais mulheres do que homens no planeta, então vamos assumir que a maioria das pessoas se identifica com pronomes femininos. Não faz sentido você obrigar a maioria a trocar o pronome na hora do cadastro, já pensou nisso?. E além disso, as identidades femininas são mais estigmatizadas e a comunidade trans tende a abraçar o feminino como ato de resistência.
-      genderId: "",
-      sexualityId: ""
+      socialName: user.socialName ?? "",
+      civilName: user.civilName,
+      pronouns: user.pronouns,
+      genderId: user.genderId,
+      sexualityId: user.sexualityId ?? ""
     }
   })
-  // const router = useRouter()
+
   const onSubmit = async (data: PersonUpdateFormData) => {
     try {
-      await updatePerson(data)
+      await updatePerson(user.id, data)
       toast.success("Pessoa atualizada com sucesso!", {
         style: {
           background: "linear-gradient(to right, #5b9be8, #e87bb8)",
@@ -76,8 +74,8 @@ export function EditUserProfileCard({ user }: EditUserProfileCardProps) {
       })
       // router.push("/user")
     } catch (error) {
-      console.log("Erro ao cadastrar pessoa:", error)
-      toast.error(`Erro ao cadastrar pessoa. Tente novamente.`, {
+      console.log("Erro ao atualizar pessoa:", error)
+      toast.error(`Erro ao atualizar pessoa. Tente novamente.`, {
         style: {
           background: "linear-gradient(to right, #e85b5b, #e8a15b)",
           borderRadius: "4px",
@@ -86,6 +84,10 @@ export function EditUserProfileCard({ user }: EditUserProfileCardProps) {
       })
     }
   }
+
+  useEffect(() => {
+    reset({ socialName: user.socialName ?? "", civilName: user.civilName, pronouns: user.pronouns, genderId: user.genderId, sexualityId: user.sexualityId ?? "" })
+  }, [user, reset])
 
   return (
     <Card.Root className="p-6 sm:p-8 max-w-4xl mx-auto mt-6">
@@ -129,7 +131,6 @@ export function EditUserProfileCard({ user }: EditUserProfileCardProps) {
           badge="Como você se identifica"
           // Aqui essa pergunta faz total diferença, porque não faz você tentar presumir o gÇenero da pessoa, e sim deixa ela se expressar. Isso é muito importante. é bem diferente de perguntar omo você gostaria de ser chamada(o)? percebe que aqui você tá tentando saber o gênero? então sempre que possível use termos como "você" "pessoa", etc. e não tente adivinhar o gênero da pessoa, assim é muito mais inclusiva e respeitosa.
           placeholder="Digite o nome pelo qual você se identifica"
-          defaultValue={user.socialName ?? ""}
           errorMessage={errors.socialName?.message}
           theme="white"
         />
@@ -140,7 +141,6 @@ export function EditUserProfileCard({ user }: EditUserProfileCardProps) {
           label="Nome Civil Completo"
           // Aqui evite falar "nome que consta no documento" ou "nome de verdade". é apenas nome civil, e a pessoa já vai saber que é o nome do RG. Se houver muitos erros de preenchimento, ou para não restar dúvidas, você pode adicionar no campo do nome social uma observação sobre o que é o nome social. aí as pessoas não vão mais confundir. E se acontecer erros, pode ser por conta do autocompletar do Google que acaba preenchendo esse campo com o nome do pai ou da mãe, por exemplo.
           placeholder="Nome civil completo"
-          defaultValue={user.civilName ?? ""}
           errorMessage={errors.civilName?.message}
         />
 
@@ -149,7 +149,6 @@ export function EditUserProfileCard({ user }: EditUserProfileCardProps) {
           <Controller
             name="pronouns"
             control={control}
-            defaultValue={user.pronouns}
             render={({ field }) => (
               <CustomPillSelect
                 label="Pronomes"
@@ -164,7 +163,6 @@ export function EditUserProfileCard({ user }: EditUserProfileCardProps) {
           {/* Identidade de Gênero */}
           <CustomSelect
             name="genderId"
-            defaultValue={user.genderId}
             control={control}
             label="Identidade de Gênero"
             placeholder={
@@ -185,7 +183,6 @@ export function EditUserProfileCard({ user }: EditUserProfileCardProps) {
           <CustomSelect
             name="sexualityId"
             control={control}
-            defaultValue={user.sexualityId}
             label="Orientação Sexual"
             placeholder={
               isLoadingSexualities

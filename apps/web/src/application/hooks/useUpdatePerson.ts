@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { PersonHttpRepository } from "@/infra/repositories/person-http-repository"
-import { PersonRegistrationFormData, PersonUpdateFormData } from "@/domain/schemas/personSchema"
+import {  PersonUpdateFormData } from "@/domain/schemas/personSchema"
 import { useRouter } from "next/navigation"
 import { PersonDetailResponse } from "@/domain/repositories/person-repository"
 
