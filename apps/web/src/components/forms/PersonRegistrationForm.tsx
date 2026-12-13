@@ -21,7 +21,7 @@ import {
   PersonRegistrationFormData,
   personRegistrationSchema
 } from "@/domain/schemas/personSchema"
-// import { useRouter } from "next/navigation"
+
 import { toast } from "react-toastify"
 
 export function PersonRegistrationForm() {
@@ -60,7 +60,7 @@ export function PersonRegistrationForm() {
       sexualityId: ""
     }
   })
-  // const router = useRouter()
+
   const onSubmit = async (data: PersonRegistrationFormData) => {
     try {
       await savePerson(data)
@@ -71,7 +71,7 @@ export function PersonRegistrationForm() {
           height: "6px"
         }
       })
-      // router.push("/user")
+
     } catch (error) {
       console.log("Erro ao cadastrar pessoa:", error)
       toast.error(`Erro ao cadastrar pessoa. Tente novamente.`, {
@@ -124,7 +124,7 @@ export function PersonRegistrationForm() {
           {...register("socialName")}
           label="Nome Social"
           badge="Como você se identifica"
-          // Aqui essa pergunta faz total diferença, porque não faz você tentar presumir o gÇenero da pessoa, e sim deixa ela se expressar. Isso é muito importante. é bem diferente de perguntar omo você gostaria de ser chamada(o)? percebe que aqui você tá tentando saber o gênero? então sempre que possível use termos como "você" "pessoa", etc. e não tente adivinhar o gênero da pessoa, assim é muito mais inclusiva e respeitosa.
+          // Aqui essa pergunta faz total diferença, porque não faz você tentar presumir o gênero da pessoa, e sim deixa ela se expressar. Isso é muito importante. é bem diferente de perguntar como você gostaria de ser chamada(o)? percebe que aqui você tá tentando saber ou encaixar o gênero? Então sempre que possível use termos como "você" "pessoa", etc. e não tente adivinhar o gênero da pessoa, assim é muito mais inclusivo e respeitoso.
           placeholder="Digite o nome pelo qual você se identifica"
           errorMessage={errors.socialName?.message}
           theme="white"
@@ -134,12 +134,12 @@ export function PersonRegistrationForm() {
         <CustomInput
           {...register("civilName")}
           label="Nome Civil Completo"
-          // Aqui evite falar "nome que consta no documento" ou "nome de verdade". é apenas nome civil, e a pessoa já vai saber que é o nome do RG. Se houver muitos erros de preenchimento, ou para não restar dúvidas, você pode adicionar no campo do nome social uma observação sobre o que é o nome social. aí as pessoas não vão mais confundir. E se acontecer erros, pode ser por conta do autocompletar do Google que acaba preenchendo esse campo com o nome do pai ou da mãe, por exemplo.
+          // Aqui evite falar "nome que consta no documento" ou "nome de verdade" ou "nome de batismo". é apenas nome civil, e a pessoa já vai saber que é o nome do RG. Se houver muitos erros de preenchimento, ou para não restar dúvidas, você pode adicionar no campo do nome social uma observação sobre o que é o nome social. aí as pessoas não vão mais confundir. E se acontecer erros, pode ser por conta do autocompletar do Google que acaba preenchendo esse campo com o nome do pai ou da mãe, por exemplo.
           placeholder="Nome civil completo"
           errorMessage={errors.civilName?.message}
         />
 
-        {/* CAMPOS: Documentos e Nascimento */}
+ 
         <div className="grid gap-5 sm:grid-cols-3">
           <CustomInput
             {...register("birthDate")}
@@ -161,7 +161,7 @@ export function PersonRegistrationForm() {
           />
         </div>
 
-        {/* Pronomes e Identidade de Gênero */}
+
         <div className="grid gap-5 sm:grid-cols-2">
           <Controller
             name="pronouns"
@@ -177,7 +177,7 @@ export function PersonRegistrationForm() {
             )}
           />
 
-          {/* Identidade de Gênero */}
+     
           <CustomSelect
             name="genderId"
             control={control}
@@ -195,7 +195,7 @@ export function PersonRegistrationForm() {
           />
         </div>
 
-        {/* Orientação Sexual (buscada da API) */}
+
         <div className="grid grid-cols-1 gap-5">
           <CustomSelect
             name="sexualityId"
@@ -214,7 +214,7 @@ export function PersonRegistrationForm() {
           />
         </div>
 
-        {/* Botão de Submissão */}
+
         <CustomButton
           type="submit"
           theme="brand"

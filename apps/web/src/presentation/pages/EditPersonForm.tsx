@@ -1,6 +1,6 @@
 import { usePersonDetail } from "@/application/hooks/usePersonDetail"
+import { EditUserProfileCard } from "@/presentation/components/EditUserProfileCard"
 
-import { UserProfileCard } from "@/presentation/components/UserProfileCard"
 import { Loader2 } from "lucide-react"
 
 export default function EditPersonForm() {
@@ -28,11 +28,11 @@ export default function EditPersonForm() {
           Perfil do Usuário
         </h1>
         <p className="mt-4 text-pretty text-base leading-relaxed text-muted-foreground">
-          Visualize e gerencie suas informações de perfil.
+          Edite suas informações de perfil.
         </p>
       </div>
       <div className="mx-auto mt-12 w-full max-w-6xl px-4 sm:px-6">
-        <UserProfileCard user={person} />
+        <EditUserProfileCard user={person} />
       </div>
     </>
   )
