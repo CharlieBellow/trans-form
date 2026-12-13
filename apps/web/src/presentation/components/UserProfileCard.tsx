@@ -4,9 +4,8 @@ import { useState } from "react"
 import { UserProfileViewModel } from "@/application/hooks/UserProfileViewModel"
 import InlineBorder from "@/components/InlineBorder"
 import { Card } from "@/components/ui/Card"
-import { Calendar, ShieldCheck, Tag, Eye, EyeOff } from "lucide-react"
-
-
+import { Calendar, Eye, EyeOff, ShieldCheck, Tag } from "lucide-react"
+import Link from "next/link"
 
 // DTO de exibição na camada de apresentação (ViewModel)
 export interface UserProfileCardProps {
@@ -54,11 +53,18 @@ export function UserProfileCard({ user }: UserProfileCardProps) {
             </div>
           </div>
         </div>
-
-        <InlineBorder>
-          <ShieldCheck size={14} className="text-primary" />
-          <span>Verificado</span>
-        </InlineBorder>
+        <div className="flex flex-col-reverse items-end gap-4">
+          <InlineBorder>
+            <ShieldCheck size={14} className="text-primary" />
+            <span>Verificado</span>
+          </InlineBorder>
+          <Link
+            href={`http://localhost:3000/user/edit?id=${user.id}`}
+            className="mt-4 inline-block text-sm text-primary hover:underline"
+          >
+            Editar Perfil
+          </Link>
+        </div>
       </div>
 
       {/* Detalhes de Identidade e Informações */}

@@ -55,7 +55,7 @@ export function PersonRegistrationForm() {
       cpf: "",
       rg: "",
       pronouns: [Pronouns.ELA_DELA],
-      // estatisitcamente existem mais mulheres do que homens no planeta, então vamos assumir que a maioria das pessoas se identifica com pronomes femininos. Não faz sentido você obrigar a maioria a trocar o pronome na hora do cadastro, já pensou nisso?. E além disso, as identidades femininas são mais estigmatizadas e a comunidade trans tende a abraçar o feminino como ato de resistência.
+      // estatisitcamente existem mais mulheres do que homens no Brasil, então vamos assumir que a maioria das pessoas se identifica com pronomes femininos. Não faz sentido você obrigar a maioria a trocar o pronome na hora do cadastro, já pensou nisso?. E além disso, as identidades femininas são mais estigmatizadas e a comunidade trans tende a abraçar o feminino como ato de resistência.
       genderId: "",
       sexualityId: ""
     }
